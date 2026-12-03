@@ -2,9 +2,9 @@
 
 Analysis of drug-related outcomes in Oregon around Measure 110 (drug
 decriminalization, effective 2021-02-01) and its partial rollback under
-HB 4002 (recriminalization, effective 2024-09-01).
+HB 4002 (effective 2024-09-01).
 
-**▶ [Project write-up: results & dashboards](https://zhounapeuw.github.io/OR_measure_110/)** · [methods](https://zhounapeuw.github.io/OR_measure_110/methods.html)
+**[Project write-up: results & dashboards](https://zhounapeuw.github.io/OR_measure_110/)** · [methods](https://zhounapeuw.github.io/OR_measure_110/methods.html)
 
 ![Fentanyl & meth overdose death rates](docs/img/overdose_deaths_quarterly.png)
 
@@ -13,9 +13,9 @@ HB 4002 (recriminalization, effective 2024-09-01).
 ```
 raw files (data/)  →  Python loaders  →  PostgreSQL (staging → marts)  →  Tableau
 ```
-Thin Python loaders extract and lightly clean the raw source files into Oregon-only
-staging CSVs; PostgreSQL does all the transformation/analysis SQL and delivers the
-resulting tables to Tableau Desktop over a live connection.
+Python loaders extract and clean the raw source files into Oregon-only
+staging CSVs; PostgreSQL does all the transformation/analysis SQL.
+Resulting tables can be loaded into Tableau Desktop over a live connection.
 
 ## Data sources
 
@@ -26,27 +26,6 @@ resulting tables to Tableau Desktop over a live connection.
 | `data/MMA_enrollment/` | Oregon OHA / OHP | Medicare–Medicaid dual-eligible enrollment | Monthly |
 | `data/SAMHSA/` | SAMHSA N-MHSS / N-SUMHSS | Treatment-facility surveys | Annual, 2019–2024 |
 
-## Setup
-
-- **Python:** the `measure_110` conda environment (Python 3.12) — used for the
-  loaders and the `psql` client.
-  ```bash
-  conda activate measure_110
-  ```
-- **PostgreSQL 17** installed via the EnterpriseDB installer, running as the Windows
-  service `postgresql-x64-17`
-
-## How to run
-
-```bash
-# 1. Stage the raw data (Oregon-only) into staging/
-python loaders/load_sdud.py
-#    (more loaders to come: CDC deaths/population, enrollment, SAMHSA)
-
-# 2. Load + transform in PostgreSQL
-#    Create tables and load the staging CSVs with \copy, then run the sql/ files.
-#    (A build script will tie steps 1–2 together as the pipeline grows.)
-```
 
 ## Project layout
 
