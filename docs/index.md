@@ -8,13 +8,13 @@ title: Oregon Measure 110 — Overdose Deaths & Treatment Access
 
 # Oregon Measure 110: Overdose Deaths & Treatment Access
 
-In February 2021 Oregon decriminalized possession of small amounts of drugs (**Measure 110**). In September 2024 it partly reversed course (**HB 4002**). I combined CDC overdose death data, Medicaid prescription data, and Oregon Health Authority treatment metrics to look at what happened to overdose deaths and access to addiction treatment, and where in the state treatment is falling short.
+In February 2021 Oregon decriminalized possession of small amounts of drugs (**Measure 110**). In September 2024 it partly reversed course (**HB 4002**). I combined CDC overdose death data, Medicaid prescription data, and Oregon Health Authority treatment metrics to examine what happened to overdose deaths and access to addiction treatment, and where in the state treatment is falling short.
 
 ### Key findings
 
 1. **Fentanyl deaths were already rising before Measure 110.** The fentanyl overdose death rate nearly tripled before the policy (2.0 to 5.7 per 100,000, 2019–2020), kept rising after it took effect, peaked at 30.0 in 2023, then fell to 22.8 in 2024.
-2. **There is no clear evidence that Measure 110 changed the fentanyl trend.** The slope change at Measure 110 is not significant (p = 0.65), and the timing overlaps with the national fentanyl supply surge.
-3. **Treatment access moved in different directions.** Medicaid naloxone (overdose reversal) rose after Measure 110. Medicaid buprenorphine (opioid addiction treatment) stopped growing and declined.
+2. **There is no clear evidence that Measure 110 changed the fentanyl overdose trend.** The slope change at Measure 110 is not significant (p = 0.65). The timing overlaps with the national fentanyl supply surge.
+3. **Treatment access moved in different directions.** Medicaid naloxone (overdose reversal) rose after Measure 110. Medicaid buprenorphine (opioid addiction treatment) stopped rising and declined.
 4. **Every CCO is below the state's treatment initiation benchmark.** Statewide, 41.7% of new substance use disorder (SUD) diagnoses start treatment within 14 days vs. a 48.6% benchmark, and rural/frontier counties perform worse than urban ones (38.8% vs. 43.3%).
 
 ---
@@ -54,7 +54,7 @@ Each series gets the same model: a trend line that's allowed to bend at Measure 
 
 **What the data and stats show:** the clearest deviations in the trend are in treatment, not deaths. **HOWEVER** none of these can be pinned on the policies alone:
 - **Fentanyl supply shock** — the national fentanyl wave reached Oregon around the same time as Measure 110. Without a comparison state, the model can't separate the two - this can be future direction.
-- **Medicaid coverage change (2023–24)** — Oregon Health Plan enrollment protections from the pandemic ended, which decreases the Medicaid-based counts, including buprenorphine.
+- **Medicaid coverage change (2023–24)** — Oregon Health Plan enrollment protections from the pandemic ended, which could decrease the Medicaid-based counts, including buprenorphine.
 - **OTC naloxone (2023)** — moves some naloxone outside of Medicaid data.
 
 ### Where is treatment falling short? (CCO and county)
@@ -64,20 +64,20 @@ Each series gets the same model: a trend line that's allowed to bend at Measure 
 
 [Open the map dashboard on Tableau Public ↗](https://public.tableau.com/app/profile/charles.zhou3999/viz/OregonMeasure110/TreatmentGapsbyCounty)
 
-The Oregon Health Authority tracks **IET (Initiation & Engagement of SUD Treatment)** for each CCO (Coordinated Care Organization, Oregon's Medicaid managed care plans):
+The Oregon Health Authority tracks **IET (Initiation & Engagement of SUD Treatment)** for each CCO (Coordinated Care Organization, Oregon's Medicaid managed care regions):
 - **Initiation** = % of new SUD diagnoses that start treatment within 14 days
 - **Engagement** = % that have 2+ more visits or medication treatments within 34 days
 
 | 2024, adults 18+ | Initiation | Engagement |
 |---|---|---|
 | Oregon statewide | 41.7% | 16.5% |
-| Incentive benchmark | 48.6% | 18.1% |
+| Benchmark | 48.6% | 18.1% |
 | Urban | 43.3% | 17.3% |
 | Rural | 38.8% | 15.2% |
 | Frontier | 38.8% | 14.0% |
 
 - **All 16 CCOs are below the initiation benchmark**, so this is a system-wide shortfall, not a few bad plans.
-- **Rural and frontier counties trail urban ones** on both steps.
+- **Rural and frontier counties trail urban ones** on both factors.
 - **Initiation and engagement don't always go together.** Some areas get people into treatment but lose them, others the reverse. The county map splits counties into four groups (below on both / low initiation / low engagement / above on both) so support can be targeted: **outreach** where initiation is low, **retention** where engagement is low.
 
 (Gilliam, Sherman, and Wheeler counties have suppressed rates, so 33 of 36 counties are mapped.)
@@ -85,8 +85,8 @@ The Oregon Health Authority tracks **IET (Initiation & Engagement of SUD Treatme
 ### Takeaways
 
 - Overdose deaths in Oregon follow the fentanyl supply more than either policy date.
-- The bigger, more fixable gap is getting Medicaid members **into and through** treatment, especially outside urban areas.
-- **Next step:** a comparison state or synthetic control to actually separate policy effects from the fentanyl wave.
+- The bigger, more targetable gap is getting Medicaid members **into and through** treatment, especially outside urban areas.
+- **Next step:** a comparison state or synthetic control to actually separate policy effects from the fentanyl wave. A more robust model to account for additional factors such as fentanyl supply and other treatment resources (eg. available spots in recovery centers).
 
 ---
 
