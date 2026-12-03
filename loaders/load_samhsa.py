@@ -1,40 +1,35 @@
 """
-loaders/load_samhsa.py - stage SAMHSA N-SUMHSS treatment-facility data for Postgres.
+Takes the yearly national SAMHSA N-SUMHSS treatment facility surveys, grabs the Oregon facilities, and saves one csv with a
+buprenorphine flag and client count for each facility and year.
 
-Reads the national N-SUMHSS facility survey for each year that carries
-substance-use medication data, keeps Oregon facilities, and writes one row per
-facility per year with a buprenorphine flag and client count.
+Each survey file has 966 columns, so only the 5 columns needed are loaded.
 
-Why Python: each yearly survey file is a 966-column national CSV, but only 5
-    columns and one state are needed. pandas reads just those columns
-    (usecols), and the survey's missing-value codes (L, M, negatives) need
-    mapping to NULL before anything reaches SQL.
+Input
+-----
+data/SAMHSA/*<year>*/NSUMHSS_<year>_PUF_CSV.csv
+    One national file per year (2021-2024), one row per treatment facility. Columns used:
+        LOCATIONSTATE: facility state
+        OTXBUP: whether facility uses buprenorphine (1 yes, 0 no, L/M not applicable)
+        HIBUPNUM / RCBUPNUM / OPBUPNUM: number of buprenorphine clients on the census date for each setting
+            (hospital inpatient / residential / outpatient)
 
-Input:  data/SAMHSA/*<year>*/NSUMHSS_<year>_PUF_CSV.csv - one national public-use
-        file per year, 2021-2024; one row per treatment facility, 966 columns.
-        Columns used:
-          LOCATIONSTATE - facility state (filter to OR)
-          OTXBUP        - facility uses buprenorphine: 1 yes / 0 no / L,M = not applicable
-          HIBUPNUM/RCBUPNUM/OPBUPNUM - clients on buprenorphine by setting
-                          (hospital-inpatient / residential / outpatient) on the census date
+Output
+------
+staging/samhsa_facilities_or.csv
+    One row per Oregon facility and year (~1.8k rows). Columns: year, offers_bup (1, 0, or NULL for L/M),
+    bup_clients (sum of the 3 settings)
 
-Output: staging/samhsa_facilities_or.csv - one row per Oregon facility per year
-        (~1.8k rows):
-          year        - survey year
-          offers_bup  - 1 / 0 / NULL (L,M -> NULL)
-          bup_clients - total buprenorphine clients at that facility (sum of the 3 settings)
+Notes
+-----
+2019-2020 are excluded because those surveys are N-MHSS (mental health only) and don't have these columns
+Definitions should be confirmed with the SAMHSA codebook
+Output is not loaded into postgres yet
 
-Notes:
-  * 2019-2020 are N-MHSS (mental-health only) and lack these fields, so they are
-    excluded. Definitions should be confirmed against the SAMHSA codebook.
-  * Not yet loaded into Postgres - no SQL file reads this output.
-  * Known issue (left as-is for now): a facility whose three counts are all
-    missing gets bup_clients = 0, not NULL, because sum() skips NaN; and
-    clip(lower=0) turns negative missing-value codes into 0. Fix before use:
-    mask negatives as NaN and use .sum(axis=1, min_count=1).
+Known issue: if all three counts are missing, bup_clients is 0 instead of NULL because sum() skips NaN. clip(lower=0) also
+turns negative missing-value codes into 0. Before using, set negatives to NaN and use .sum(axis=1, min_count=1)
 
-Usage (measure_110 env active):
-    python loaders/load_samhsa.py
+Usage: python loaders/load_samhsa.py  (with measure_110 env active)
+
 """
 
 import glob
@@ -43,8 +38,9 @@ from pathlib import Path
 
 import pandas as pd
 
-# --- Setup ---
-# Run relative to the project root (this file lives in loaders/).
+##### SETUP
+
+# set working directory to project root (one level above loaders/)
 ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
 Path("staging").mkdir(exist_ok=True)
@@ -56,16 +52,32 @@ STATE_FILTER = "OR"
 NUM_COLS = ["HIBUPNUM", "RCBUPNUM", "OPBUPNUM"]
 
 
-# --- Helpers ---
+##### HELPER FUNCTIONS
+
 def find_one(pattern: str) -> str:
-    """Return the single file matching `pattern`; fail loudly on zero or several."""
+    """
+    Finds the one file that matches the pattern. Errors out if there are zero or multiple matches, so the wrong file
+    doesn't get loaded
+
+    Parameters
+    ----------
+    pattern : string
+        glob pattern relative to the project root
+
+    Returns
+    -------
+    string
+        path of the matching file
+
+    """
     matches = glob.glob(pattern)
     if len(matches) != 1:
         raise FileNotFoundError(f"expected exactly 1 file for {pattern!r}, found {len(matches)}: {matches}")
     return matches[0]
 
 
-# --- Filter each yearly survey to Oregon facilities ---
+##### FILTER YEARLY SURVEYS FOR OREGON FACILITIES
+
 parts = []
 for year in YEARS:
     path = find_one(IN_PATTERN.format(year=year))
@@ -73,9 +85,9 @@ for year in YEARS:
     oregon = df[df["LOCATIONSTATE"] == STATE_FILTER].copy()
 
     oregon["year"] = year
-    oregon["offers_bup"] = oregon["OTXBUP"].map({"1": 1, "0": 0})        # L,M -> NaN
-    nums = oregon[NUM_COLS].apply(pd.to_numeric, errors="coerce")         # L,M -> NaN
-    oregon["bup_clients"] = nums.clip(lower=0).sum(axis=1)                # negatives->0, NaN skipped
+    oregon["offers_bup"] = oregon["OTXBUP"].map({"1": 1, "0": 0})  # L/M become NaN
+    nums = oregon[NUM_COLS].apply(pd.to_numeric, errors="coerce")  # L/M become NaN
+    oregon["bup_clients"] = nums.clip(lower=0).sum(axis=1)  # negatives become 0 and NaNs are skipped (see known issue in header)
 
     parts.append(oregon[["year", "offers_bup", "bup_clients"]])
     print(f"  {year}: {len(oregon)} Oregon facilities")

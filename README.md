@@ -34,8 +34,7 @@ resulting tables to Tableau Desktop over a live connection.
   conda activate measure_110
   ```
 - **PostgreSQL 17** installed via the EnterpriseDB installer, running as the Windows
-  service `postgresql-x64-17` (auto-starts at boot). Connection:
-  `host=127.0.0.1 port=5432 dbname=measure110 user=postgres password=postgres`.
+  service `postgresql-x64-17`
 
 ## How to run
 
@@ -48,12 +47,6 @@ python loaders/load_sdud.py
 #    Create tables and load the staging CSVs with \copy, then run the sql/ files.
 #    (A build script will tie steps 1–2 together as the pipeline grows.)
 ```
-
-## Tableau (live connection)
-
-Tableau Desktop → Connect → PostgreSQL:
-`127.0.0.1` / port `5432` / database `measure110` / user `postgres` / password `postgres`.
-Connect to the mart tables (or use Custom SQL).
 
 ## Project layout
 
