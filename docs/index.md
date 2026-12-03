@@ -84,7 +84,7 @@ The Oregon Health Authority tracks **IET (Initiation & Engagement of SUD Treatme
 
 ### Takeaways
 
-- Overdose deaths in Oregon follow the fentanyl supply more than either policy date.
+- Overdose deaths were rising before Measure 110 and began falling before HB 4002 took effect. That timing is consistent with external factors such as the national fentanyl surge.
 - The bigger, more targetable gap is getting Medicaid members **into and through** treatment, especially outside urban areas.
 - **Next step:** a comparison state or synthetic control to actually separate policy effects from the fentanyl wave. A more robust model to account for additional factors such as fentanyl supply and other treatment resources (eg. available spots in recovery centers).
 
