@@ -13,7 +13,7 @@ In February 2021 Oregon decriminalized possession of small amounts of drugs (**M
 ### Key findings
 
 1. **Fentanyl deaths were already rising before Measure 110.** The fentanyl overdose death rate nearly tripled before the policy (2.0 to 5.7 per 100,000, 2019–2020), kept rising after it took effect, peaked at 30.0 in 2023, then fell to 22.8 in 2024.
-2. **There is no clear evidence that Measure 110 changed the fentanyl overdose trend.** The slope change at Measure 110 is not significant (p = 0.65). The timing overlaps with the national fentanyl supply surge.
+2. **The evidence that Measure 110 changed fentanyl overdose deaths is inconclusive.** The slope change at Measure 110 is not significant (p = 0.65). However, the timing overlaps with the national fentanyl supply surge. An increase in fentanyl supply could increase fentanyl-related deaths and thereby mask a decrease in deaths caused by Measure 110.
 3. **Treatment access moved in different directions.** Medicaid naloxone (overdose reversal) rose after Measure 110. Medicaid buprenorphine (opioid addiction treatment) stopped rising and declined.
 4. **Every CCO is below the state's treatment initiation benchmark.** Statewide, 41.7% of new substance use disorder (SUD) diagnoses start treatment within 14 days vs. a 48.6% benchmark, and rural/frontier counties perform worse than urban ones (38.8% vs. 43.3%).
 
@@ -38,7 +38,7 @@ Quarterly overdose death rates for fentanyl (yellow) and methamphetamine (teal),
 
 ### Did the policies change the trends? (Interrupted time series)
 
-Each series gets the same model: a trend line that's allowed to bend at Measure 110 and again at HB 4002. The gray dashed line is the pre-policy trend continued as if no external factor is influencing.
+Each series gets the same model: a trend line that's allowed to bend at Measure 110 and again at HB 4002. The gray dashed line extends the pre-policy trend in a straight line, assuming it would have continued unchanged.
 
 <img src="img/its_fentanyl_spline.png" width="700">
 
@@ -85,7 +85,7 @@ The Oregon Health Authority tracks **IET (Initiation & Engagement of SUD Treatme
 ### Takeaways
 
 - Overdose deaths were rising before Measure 110 and began falling before HB 4002 took effect. That timing is consistent with external factors such as the national fentanyl surge.
-- The bigger, more targetable gap is getting Medicaid members **into and through** treatment, especially outside urban areas.
+- The clear and more targetable gap is getting Medicaid members **into and through** treatment, especially outside urban areas.
 - **Next step:** a comparison state or synthetic control to actually separate policy effects from the fentanyl wave. A more robust model to account for additional factors such as fentanyl supply and other treatment resources (eg. available spots in recovery centers).
 
 ---
