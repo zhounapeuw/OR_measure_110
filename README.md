@@ -22,9 +22,9 @@ Resulting tables can be loaded into Tableau Desktop over a live connection.
 | Folder | Source | What it is | Cadence |
 |--------|--------|------------|---------|
 | `data/sdud/` | Medicaid State Drug Utilization Data (CMS) | Prescriptions reimbursed by Medicaid, per drug | Quarterly, 2018–2025 |
-| `data/cdc_wonder/` | CDC WONDER Multiple Cause of Death | Oregon overdose deaths by drug category + population | Monthly, 2018–2024 |
-| `data/MMA_enrollment/` | Oregon OHA / OHP | Medicare–Medicaid dual-eligible enrollment | Monthly |
-| `data/SAMHSA/` | SAMHSA N-MHSS / N-SUMHSS | Treatment-facility surveys | Annual, 2019–2024 |
+| `data/cdc_wonder/` | CDC WONDER Multiple Cause of Death | Oregon overdose deaths by drug category + population | Monthly deaths, annual population, 2018–2024 |
+| `data/CCO/` | Oregon Health Authority CCO Metrics | Quality metrics by CCO and county, incl. SUD treatment initiation & engagement | Annual, 2011–2024 (SUD 18+ from 2019) |
+| `data/SAMHSA/` | SAMHSA N-SUMHSS | Treatment-facility surveys (staged only, not used in the write-up) | Annual, 2021–2024 |
 
 
 ## Project layout

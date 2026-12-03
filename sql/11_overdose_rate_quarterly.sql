@@ -19,7 +19,7 @@ WITH quarterly AS (                                 -- monthly -> quarterly per 
     SELECT
         drug,
         year,
-        ((month - 1) / 3) + 1                  AS quarter,   -- months 1-3 -> Q1, 4-6 -> Q2, ...
+        ((month - 1) / 3) + 1                  AS quarter,   -- months 1-3 -> Q1, 4-6 -> Q2, ... works because ((month - 1) / 3) rounds down
         COALESCE(SUM(deaths_known), 0)          AS known_deaths,
         COUNT(*) FILTER (WHERE is_suppressed)   AS suppressed_months   -- 0-3 per quarter
     FROM overdose_deaths

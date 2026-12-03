@@ -2,7 +2,7 @@
 -- 20_rx_by_class.sql
 -- Build mart_rx_by_class: Oregon Medicaid MOUD / harm-reduction drugs per QUARTER.
 --
--- *** TWO CRITICAL LESSONS BAKED IN (see docs/methodology.md, 2026-07-13) ***
+-- *** TWO CRITICAL LESSONS BAKED IN (see docs/methods.md, Key data decisions) ***
 --
 -- 1. USE total_units, NOT total_prescriptions, FOR TRENDS.
 --    number_of_prescriptions counts FILLS. Buprenorphine dispensing shifted from
