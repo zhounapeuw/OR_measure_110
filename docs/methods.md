@@ -16,15 +16,15 @@ Did Oregon's **Measure 110** (drug decriminalization, effective 2021-02-01) or i
 raw files (data/)  →  Python loaders  →  PostgreSQL (staging → marts)  →  Tableau / Python (ITS)
 ```
 
-- **Python loaders** (`loaders/`) only extract and lightly clean the raw files into Oregon-only staging CSVs. No analysis happens here.
-- **PostgreSQL** does all the transformation and analysis SQL (`sql/`) and creates the final "mart" tables.
+- **Python loaders** (`loaders/`) Extract and lightly clean the raw files into Oregon-only staging CSVs. No analysis happens here.
+- **PostgreSQL** completes data transformation and SQL queries (`sql/`) and creates the final "mart" tables.
 - **Tableau Desktop** reads the marts for the dashboards. The interrupted time series (ITS) stats are done in Python (`statsmodels`) on the same marts.
 
-Why the split: Python is better for messy file handling (Excel sheets, footers, 3.7 GB of CSVs), SQL is better for transparent, checkable logic. Every loader is safe to re-run and rebuilds from the untouched raw files.
+Why the split: Python is better for messy file handling (Excel sheets, footers, 3.7 GB of CSVs), SQL is better for transparent, checkable logic.
 
 ### Data sources
 
-| Source | What it is | Grain | Years |
+| Source | What it is | Granularity | Years |
 |---|---|---|---|
 | **CMS (Center for Medicare and Medicaid Services) State Drug Utilization Data (SDUD)** | Every outpatient prescription paid for by state Medicaid programs | drug package (NDC) × state × quarter | 2018–2025 |
 | **CDC (Centers for Disease Control and Prevention)  WONDER** (multiple cause of death) | Oregon overdose deaths by drug category + Oregon population | month (deaths), year (population) | 2018–2024 |
@@ -42,12 +42,12 @@ Why the split: Python is better for messy file handling (Excel sheets, footers, 
 | **Renamed products** | Drug name mapping matches old *and* new SDUD product names (e.g. `BUPREN&NAL`, `BUP/NAL`, `BRIXADI`) and excludes look-alikes (`BUPROPION`, `IBUPROFEN`) | Missing renamed products undercounted recent years |
 | **Suppressed death counts** | CDC hides monthly counts of 1–9. Kept them as flagged rows and carried a low / mid / high estimate (1 / 5 / 9 deaths) | Dropping them would bias early years (when fentanyl counts were small) downward |
 | **SDUD data hole** | 2022 Q3 buprenorphine has ~771 units vs ~1.3M in neighboring quarters. Set to NULL | Otherwise it reads as a fake 99% crash |
-| **County IET** | Used each county's "CCO statewide" row (all CCOs combined), not an average of CCO rows | Several CCOs serve each county and small CCO cells are suppressed. Averaging the visible CCOs gives the wrong rate (e.g. Lane: 0.472 vs true 0.399) |
+| **County IET** | Used each county's "CCO statewide" row (all CCOs combined), not an average of CCO rows | Several CCOs serve each county and small CCO cells are suppressed. 
 | **Map thresholds** | Split counties at the 2024 statewide averages (initiation 41.7%, engagement 16.5%), not the 48.6% incentive benchmark | Almost every county is below the benchmark, so it would make the map uninformative |
 
 ### Interrupted time series (ITS)
 
-Each outcome is a quarterly series (fentanyl deaths per 100k, buprenorphine units, naloxone units). I fit a **piecewise-linear (spline) regression** with a "knot" at each policy, so the slope is allowed to bend at Measure 110 and again at HB 4002:
+Each outcome is a quarterly time series (fentanyl deaths per 100k, buprenorphine units, naloxone units). I fit a **piecewise-linear (spline) regression** with a "knot" at each policy, so the slope is allowed to bend at Measure 110 and again at HB 4002:
 
 ```
 Y_t = β0 + β1·time + β2·(quarters since Measure 110) + β3·(quarters since HB 4002)
@@ -57,11 +57,9 @@ Y_t = β0 + β1·time + β2·(quarters since Measure 110) + β3·(quarters since
 - `β2` = change in slope after Measure 110
 - `β3` = change in slope after HB 4002
 
-The same spec is used for all three series so they're comparable.
+The same model is used for all three series so they're comparable.
 
 **Standard errors:** time series noise is "sticky" (a high quarter is usually followed by another high quarter), so ordinary OLS standard errors are too small and give false significance. I used **Newey–West (HAC) standard errors** with 4 lags. The Durbin–Watson statistic confirms why: fentanyl DW = 0.64 (strong autocorrelation), naloxone DW = 1.91 (little).
-
-**Sensitivity check:** an earlier version for fentanyl used the classic ITS form with an immediate *level jump* at Measure 110 (`Y = β0 + β1·time + β2·post + β3·time_since_post`). That model finds a significant jump (+2.0 per 100k, p = 0.011). The spline model, which doesn't allow a jump, finds no significant change (p = 0.65). The "effect" depends on the model choice — another reason not to read it as causal.
 
 <img src="img/its_fentanyl_jump.png" width="600">
 
